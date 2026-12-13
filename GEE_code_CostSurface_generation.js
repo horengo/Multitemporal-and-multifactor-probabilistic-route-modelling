@@ -1211,21 +1211,19 @@ function buildModel(settings, geometry) {
       .rename('loose_sand_multiplier');
   } 
 
-  // HEIGHT ABOVE THE SELECTED THRESHOLD. Curve coefficients are the established
-  // fit to (2000,1), (5050,1.24), and (5600,1.39).
+  // HEIGHT ABOVE THE SELECTED THRESHOLD.
   if (factorIsNeeded(settings, 'height')) {
-    layers.height = ee.Image(-0.0170146)
-      .subtract(
-        ee.Image(0.004039874802622)
-          .multiply(
-            ee.Image(1).subtract(
-              ee.Image(2.718281828459)
-                .pow(dsm.multiply(ee.Image(0.0008254486)))
-            )
-          )
-      )
-      .multiply(dsm.gt(settings.heightThreshold))
-      .add(ee.Image(1))
+    var retainedPower = 0.761;
+
+    var altitudeK = (1 - retainedPower) /
+      (retainedPower * 3050 * 3050 - 1490 * 1490);
+
+    layers.height = dsm.toDouble()
+      .subtract(settings.heightThreshold)
+      .max(0)
+      .pow(2)
+      .multiply(altitudeK)
+      .add(1)
       .rename('height_multiplier');
   }
 
