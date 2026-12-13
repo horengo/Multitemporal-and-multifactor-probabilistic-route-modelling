@@ -646,7 +646,7 @@ var heightBody = makeFactorCard(
   factorsSection,
   'height',
   'High altitude',
-  'Established non-linear elevation cost fitted to the 2000, 5050 and 5600 m calibration points. Curve coefficients remain fixed.',
+  'Quadratic altitude multiplier calibrated using the 3,490–5,050 m comparison at a 2,000 m threshold.',
   false
 );
 parameterRow(heightBody, 'heightThreshold', 'Altitude threshold (m)', DEFAULTS.heightThreshold,
