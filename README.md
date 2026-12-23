@@ -23,7 +23,7 @@ python -m ipykernel install --user --name m2prm --display-name "m2prm"  # Option
 conda create -n m2prm -c conda-forge python=3.10 -y  # Creates the environemt (with a supported Python 3.10, which is safe for NumPy 1.26.x) and installs the pinned packages
 conda activate m2prm  # Activates the environemt
 conda install -c conda-forge python=3.10 rasterio gdal -y  # Installs the pinned packages
-pip install -r /mnt/data/requirements_m2prm.txt
+pip install -r /userFolder/requirements_m2prm.txt
 python -m ipykernel install --user --name m2prm --display-name "m2prm"  # Register the kernel in Jupyter (optional, see above)
 ```
 ## For the generation of cost surfaces
