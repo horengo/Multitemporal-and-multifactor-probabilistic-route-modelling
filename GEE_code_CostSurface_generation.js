@@ -376,9 +376,8 @@ function factorIsNeeded(settings, key) {
 // 3. EDITABLE ANALYSIS AREA
 // -----------------------------------------------------------------------------
 
-// Use an explicit ui.Map instance. This guarantees that ui.SplitPanel receives
-// a genuine ui.Map even in Code Editor sessions where the built-in Map object
-// has been replaced, shadowed, or retained in another root layout.
+// Use an explicit ui.Map instance.
+//Initialise the interactive map
 var appMap = ui.Map();
 appMap.setCenter(DEFAULT_CENTER.lon, DEFAULT_CENTER.lat, DEFAULT_CENTER.zoom);
 
@@ -623,7 +622,7 @@ var sandBody = makeFactorCard(
   false
 );
 wideTextRow(sandBody, 'sandAsset', 'Loose-sand image asset', DEFAULTS.sandAsset,
-  'Replace this ID if the default user asset is not accessible. The source script identifies users/hao23/looseSand_RE as the Roman Empire alternative.');
+  'Replace this ID if the default user asset is not accessible. For the Roman empire, use: users/hao23/looseSand_RE');
 parameterRow(sandBody, 'sandThreshold', 'Probability threshold', DEFAULTS.sandThreshold, null);
 parameterRow(sandBody, 'sandCoefficient', 'Probability coefficient', DEFAULTS.sandCoefficient,
   'Default maximum multiplier is 1.35 when probability = 1.');
@@ -656,7 +655,7 @@ var reservoirBody = makeFactorCard(
   factorsSection,
   'reservoirs',
   'Modern reservoir replacement',
-  'Reservoir cells replace the combined pre-reservoir cost with a fixed value, preserving the current mask-then-add logic.',
+  'Reservoir cells replace the combined pre-reservoir cost with a fixed value. Reservoir cells are assigned a fixed replacement cost.',
   false
 );
 wideTextRow(reservoirBody, 'damAsset', 'GRanD feature asset', DEFAULTS.damAsset,
@@ -737,7 +736,7 @@ var exportSection = makeSection(
 var nativeScaleLabel = helpLabel('Reading native AW3D resolution…');
 exportSection.add(nativeScaleLabel);
 parameterRow(exportSection, 'outputResolution', 'Requested resolution (m)', '',
-  'Requests finer than the DSM are automatically set to the native DSM resolution, matching the source script.');
+  'Requests finer than the DSM are automatically set to the native DSM resolution.');
 wideTextRow(exportSection, 'exportPrefix', 'Export name prefix', DEFAULTS.exportPrefix, null);
 wideTextRow(exportSection, 'exportFolder', 'Google Drive folder (optional)', DEFAULTS.exportFolder,
   'Leave blank to preserve the current export behaviour.');
@@ -888,7 +887,6 @@ function readModelSettings() {
 
   var settings = {
     period: period,
-    // Preserve Math.round(maxCostPrompt) from the source script.
     maxCost: Math.round(
       readNumber('maxCost', 'Global maximum cost', 0.000001, null, false)
     ),
@@ -1274,7 +1272,7 @@ function buildModel(settings, geometry) {
     layers.sea = seaCost;
   }
 
-  // COMBINE FACTORS IN THE SAME ORDER AS THE SOURCE SCRIPT.
+  // Combine movement cost factors.
   var rawCost = settings.factors.slope.use ?
     layers.slope.rename('cost') : ee.Image(1).rename('cost').clip(geometry);
 
@@ -1604,9 +1602,7 @@ drawingTools.onErase(function(geometry, layer) {
   invalidateProfileResults('Profile line erased. Draw a new line to continue.');
 });
 
-// Creates regularly spaced points along a user-drawn polyline. This preserves
-// the profile logic of the earlier script while adding explicit coordinates to
-// the CSV output.
+// Generate regularly spaced sampling points along the selected profile.
 function makePointsAlongLine(line, nPoints) {
   line = ee.Geometry(line);
 
