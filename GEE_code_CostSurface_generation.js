@@ -650,6 +650,8 @@ var heightBody = makeFactorCard(
 parameterRow(heightBody, 'heightThreshold', 'Altitude threshold (m)', DEFAULTS.heightThreshold,
   'The multiplier is 1 below or at this threshold.');
 
+controls.heightThreshold.setDisabled(true);
+
 var reservoirBody = makeFactorCard(
   factorsSection,
   'reservoirs',
