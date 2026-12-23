@@ -980,7 +980,11 @@ function readModelSettings() {
 // -----------------------------------------------------------------------------
 
 function buildModel(settings, geometry) {
-  var period = settings.period;
+ var periodFilter = period.key === 'yr'
+  ? ee.Filter.calendarRange(1, 12, 'month')
+  : ee.Filter.calendarRange(
+      Number(period.altNum), Number(period.altNum), 'month'
+    );
   var periodFilter = ee.Filter.dayOfYear(period.startDay, period.endDay);
   var layers = {};
   var diagnostics = {};
