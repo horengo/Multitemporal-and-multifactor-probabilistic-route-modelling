@@ -13,17 +13,17 @@ Just copy the GEE code, paste it into the code editor and press run.
 
 Create and activate an env using the provided YAML file: <br>
 ```
-conda env create -f environment_m2prm.yml  # Creates the environemt and installs the pinned packages
+conda env create -f environment_m2prm.yml  # Creates the environment and installs the pinned packages
 conda activate m2prm  # Activates the environment
-python -m ipykernel install --user --name m2prm --display-name "m2prm"  # Optional: registers your current Python environment as a selectable Jupyter kernel. No need to use if you are going to lauch Jupyter from m2prm environment (the YAML file installs jupyterlab) <br>
+python -m ipykernel install --user --name m2prm --display-name "m2prm"  # Optional: registers your current Python environment as a selectable Jupyter kernel. No need to use if you are going to launch Jupyter from m2prm environment (the YAML file installs jupyterlab) <br>
 ```
 
 ***Alternatively***, if you prefer to use the provided requirements pip file instead of conda pins, install only the heavy libs with conda, then pip the pinned set (helps when pip wheels struggle with GDAL/PROJ). <br>
 ```
-conda create -n m2prm -c conda-forge python=3.10 -y  # Creates the environemt (with a supported Python 3.10, which is safe for NumPy 1.26.x) and installs the pinned packages
-conda activate m2prm  # Activates the environemt
+conda create -n m2prm -c conda-forge python=3.10 -y  # Creates the environment (with a supported Python 3.10, which is safe for NumPy 1.26.x) and installs the pinned packages
+conda activate m2prm  # Activates the environment
 conda install -c conda-forge python=3.10 rasterio gdal -y  # Installs the pinned packages
-pip install -r /userFolder/requirements_m2prm.txt
+pip install -r requirements_m2prm.txt
 python -m ipykernel install --user --name m2prm --display-name "m2prm"  # Register the kernel in Jupyter (optional, see above)
 ```
 ## For the generation of cost surfaces
@@ -51,7 +51,7 @@ cost surface generation script.
 
    Please note that GRanD has now been superseded by the GDW v1 consensus global database.
 
-   In order to use the database, download it from the provided link and upload it to your GEE assets repository. Then substitute the name of the asset in the code: line 185 of the Cost Surface generation cell in the notebook, and line 134 in the optional GEE code provided.
+   In order to use the GRanD database, download it from the provided link and upload it to your GEE assets repository. Then replace users/hao23/Grand_reservoirs with your own asset ID in the notebook or the GEE JavaScript code. The reservoir polygons must include a numeric attribute named value set to 1.
 
 
 ## For the generation of corridors
