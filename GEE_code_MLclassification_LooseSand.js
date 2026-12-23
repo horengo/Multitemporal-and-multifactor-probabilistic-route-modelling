@@ -31,7 +31,7 @@ print('Sentinel 1 images:', s1);
 var asc = s1.filter(ee.Filter.eq('orbitProperties_pass', 'ASCENDING'));
 var desc = s1.filter(ee.Filter.eq('orbitProperties_pass', 'DESCENDING'));
 var vvvhAsc = asc
-  // Filter to get images with VV and VH single polarization
+  // Filter to get images with VV and VH dual polarization
   .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VV'))
   .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VH'))
   // Filter to get images collected in interferometric wide swath mode.
@@ -43,7 +43,7 @@ var vvvhDesc = desc
   // Filter to get images collected in interferometric wide swath mode.
   .filter(ee.Filter.eq('instrumentMode', 'IW'));
   
-// Create a composite from means at different polarizations and look angles.
+// Create a composite from medians at different polarizations and look angles.
 var composite = ee.Image.cat([
   vvvhAsc.select('VV').median(),
   vvvhAsc.select('VH').median(),
@@ -78,8 +78,8 @@ function maskS2clouds(image) {
       .copyProperties(image, ["system:time_start"]);
 }
 
-// Map the function over one year of data and take the median.
-// Load Sentinel-2 TOA reflectance data.
+// Map the function over multiple years of data and take the mean.
+// Load Sentinel-2 surface reflectance data.
 var S2_col = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
     .filterBounds(geometry)
     .filterDate('2015-06-23', '2020-06-05')
