@@ -598,7 +598,7 @@ var surfaceWaterBody = makeFactorCard(
   factorsSection,
   'surfaceWater',
   'Surface-water barrier',
-  'JRC Global Surface Water occurrence is used annually. Monthly Recurrence is used for a selected month. Values are converted to 1–3.',
+  'JRC Global Surface Water occurrence is used annually. Monthly Recurrence is used for a selected month. Values are converted to 1–4.',
   false
 );
 parameterRow(surfaceWaterBody, 'surfaceWaterDivisor', 'Water percentage divisor', DEFAULTS.surfaceWaterDivisor,
@@ -1420,7 +1420,7 @@ function renderResult(result) {
   addFactorLayer(result, settings, 'surfaceWater', result.layers.surfaceWater,
     {min: 1, max: 4, palette: MULTIPLIER_PALETTE}, 'surface water');
   addFactorLayer(result, settings, 'snow', result.layers.snow,
-    {min: 1, max: 4, palette: ['ffffff', 'b3d8ff', '2166ac']}, 'snow');
+    {min: 1, max: 3, palette: ['ffffff', 'b3d8ff', '2166ac']}, 'snow');
   addFactorLayer(result, settings, 'looseSand', result.layers.looseSand,
     {min: 1, max: 1 + settings.sandCoefficient, palette: ['ffffff', 'fee08b', 'd8a400']}, 'loose sand');
   addFactorLayer(result, settings, 'cold', result.layers.cold,
