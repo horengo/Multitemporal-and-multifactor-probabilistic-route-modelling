@@ -535,7 +535,7 @@ selectRow(
   'Period',
   Object.keys(PERIODS),
   DEFAULTS.periodLabel,
-  'Whole year uses day 1–364. Monthly choices use the established non-overlapping day ranges. -- WARNING -- : Annual-mean inputs conceal seasonal extremes and, when passed through nonlinear cost functions, produce different and potentially underestimated movement costs. Multi-month cost surface averages should be employed instead.'
+  'Monthly calculations use calendar months, including leap years. Annual averages may conceal seasonal extremes. For seasonal analyses, average the corresponding monthly cost surfaces.'
 );
 
 
@@ -980,12 +980,12 @@ function readModelSettings() {
 // -----------------------------------------------------------------------------
 
 function buildModel(settings, geometry) {
- var periodFilter = period.key === 'yr'
-  ? ee.Filter.calendarRange(1, 12, 'month')
-  : ee.Filter.calendarRange(
-      Number(period.altNum), Number(period.altNum), 'month'
-    );
-  var periodFilter = ee.Filter.dayOfYear(period.startDay, period.endDay);
+  var period = settings.period;
+  var periodFilter = period.key === 'yr'
+    ? ee.Filter.calendarRange(1, 12, 'month')
+    : ee.Filter.calendarRange(
+        Number(period.altNum), Number(period.altNum), 'month'
+      );
   var layers = {};
   var diagnostics = {};
 
