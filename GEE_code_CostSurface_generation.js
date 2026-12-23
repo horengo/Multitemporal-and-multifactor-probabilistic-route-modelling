@@ -95,19 +95,19 @@ var DEFAULTS = {
 };
 
 var PERIODS = {
-  'Whole year': {key: 'yr', name: 'yr', startDay: 1, endDay: 364},
-  'January': {key: 'jan', name: 'jan', startDay: 1, endDay: 31, monthNum: '00', altNum: '01'},
-  'February': {key: 'feb', name: 'feb', startDay: 32, endDay: 59, monthNum: '01', altNum: '02'},
-  'March': {key: 'mar', name: 'mar', startDay: 60, endDay: 90, monthNum: '02', altNum: '03'},
-  'April': {key: 'apr', name: 'apr', startDay: 91, endDay: 120, monthNum: '03', altNum: '04'},
-  'May': {key: 'may', name: 'may', startDay: 121, endDay: 151, monthNum: '04', altNum: '05'},
-  'June': {key: 'jun', name: 'jun', startDay: 152, endDay: 181, monthNum: '05', altNum: '06'},
-  'July': {key: 'jul', name: 'jul', startDay: 182, endDay: 212, monthNum: '06', altNum: '07'},
-  'August': {key: 'aug', name: 'aug', startDay: 213, endDay: 243, monthNum: '07', altNum: '08'},
-  'September': {key: 'sep', name: 'sep', startDay: 244, endDay: 273, monthNum: '08', altNum: '09'},
-  'October': {key: 'oct', name: 'oct', startDay: 274, endDay: 304, monthNum: '09', altNum: '10'},
-  'November': {key: 'nov', name: 'nov', startDay: 305, endDay: 334, monthNum: '10', altNum: '11'},
-  'December': {key: 'dec', name: 'dec', startDay: 335, endDay: 365, monthNum: '11', altNum: '12'}
+  'Whole year': {key: 'yr', name: 'yr'},
+  'January': {key: 'jan', name: 'jan', monthNum: '00', altNum: '01'},
+  'February': {key: 'feb', name: 'feb', monthNum: '01', altNum: '02'},
+  'March': {key: 'mar', name: 'mar', monthNum: '02', altNum: '03'},
+  'April': {key: 'apr', name: 'apr', monthNum: '03', altNum: '04'},
+  'May': {key: 'may', name: 'may', monthNum: '04', altNum: '05'},
+  'June': {key: 'jun', name: 'jun', monthNum: '05', altNum: '06'},
+  'July': {key: 'jul', name: 'jul', monthNum: '06', altNum: '07'},
+  'August': {key: 'aug', name: 'aug', monthNum: '07', altNum: '08'},
+  'September': {key: 'sep', name: 'sep', monthNum: '08', altNum: '09'},
+  'October': {key: 'oct', name: 'oct', monthNum: '09', altNum: '10'},
+  'November': {key: 'nov', name: 'nov', monthNum: '10', altNum: '11'},
+  'December': {key: 'dec', name: 'dec', monthNum: '11', altNum: '12'}
 };
 
 var FACTOR_DEFAULTS = {
@@ -607,7 +607,7 @@ var snowBody = makeFactorCard(
   factorsSection,
   'snow',
   'Snow cover',
-  'Mean MODIS MOD10A1 NDSI snow cover for the selected day-of-year period, converted to approximately 1–3.',
+  'Mean MODIS MOD10A1 NDSI snow cover for the selected month or year, converted to approximately 1–3.',
   false
 );
 parameterRow(snowBody, 'snowDivisor', 'Snow percentage divisor', DEFAULTS.snowDivisor,
