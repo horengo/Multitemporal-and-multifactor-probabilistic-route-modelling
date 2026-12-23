@@ -4,7 +4,7 @@
  
  
   QUICK START
-  1. Run this script in the Earth Engine Code Editor (copy and past the text
+  1. Run this script in the Earth Engine Code Editor (copy and paste the text
      there).
   2. Edit the red analysis polygon, or erase it and draw a new polygon or
      rectangle with the map drawing tools.
@@ -20,7 +20,7 @@
   IMPORTANT
   - The GRanD reservoir and loose-sand layers are user assets. Users must obtain
     their own version if the GRanD database, here is only provided for reproducibility.
-  - Drive exports create tasks, they do not start automatically. See point 6 above.
+  - Drive exports create tasks, they do not start automatically. See point 5 above.
  */
 
 
@@ -376,8 +376,7 @@ function factorIsNeeded(settings, key) {
 // 3. EDITABLE ANALYSIS AREA
 // -----------------------------------------------------------------------------
 
-// Use an explicit ui.Map instance.
-//Initialise the interactive map
+// Initialise the interactive map
 var appMap = ui.Map();
 appMap.setCenter(DEFAULT_CENTER.lon, DEFAULT_CENTER.lat, DEFAULT_CENTER.zoom);
 
@@ -622,7 +621,7 @@ var sandBody = makeFactorCard(
   false
 );
 wideTextRow(sandBody, 'sandAsset', 'Loose-sand image asset', DEFAULTS.sandAsset,
-  'Replace this ID if the default user asset is not accessible. For the Roman empire, use: users/hao23/looseSand_RE');
+  'Replace this ID if the default user asset is not accessible. For the Roman Empire, use: users/hao23/looseSand_RE');
 parameterRow(sandBody, 'sandThreshold', 'Probability threshold', DEFAULTS.sandThreshold, null);
 parameterRow(sandBody, 'sandCoefficient', 'Probability coefficient', DEFAULTS.sandCoefficient,
   'Default maximum multiplier is 1.35 when probability = 1.');
@@ -655,7 +654,7 @@ var reservoirBody = makeFactorCard(
   factorsSection,
   'reservoirs',
   'Modern reservoir replacement',
-  'Reservoir cells replace the combined pre-reservoir cost with a fixed value. Reservoir cells are assigned a fixed replacement cost.',
+  'Reservoir cells are assigned a fixed replacement cost.',
   false
 );
 wideTextRow(reservoirBody, 'damAsset', 'GRanD feature asset', DEFAULTS.damAsset,
@@ -677,7 +676,7 @@ parameterRow(seaBody, 'seaOccurrence', 'Caspian occurrence threshold (%)', DEFAU
 var outputSection = makeSection(
   sidebar,
   '4. Output and normalisation',
-  'The default Float branch is scaled to 0.0001 and masked-cell fill value of 0.004 to allow large-areas to be calculated without deisproportionately increasing the raster size. The 8-bit branch is scaled to 0–255 and a fill value of 255.',
+  'Floating-point costs are multiplied by 0.0001, with masked cells assigned 0.004 by default. The 8-bit output is scaled to 0–255, with masked cells assigned 255.',
   true
 );
 parameterRow(outputSection, 'maxCost', 'Global maximum cost', DEFAULTS.maxCost,
