@@ -53,12 +53,10 @@ cost surface generation script.
 
    In order to use the GRanD database, download it from the provided link and upload it to your GEE assets repository. Then replace users/hao23/Grand_reservoirs with your own asset ID in the notebook or the GEE JavaScript code. The reservoir polygons must include a numeric attribute named value set to 1.
 
-## For the generation of corridors
+## Adapting the notebook to your own case study
+
 GRASS GIS needs to be installed locally and its grass.bin directory provided within the notebook code. <br>
 The code has been tested with GRASS GIS 8.3 and 8.4 <br>
-Follow the instructions provided within the Jupyter notebook.
-
-## Adapting the notebook to your own case study
 
 The notebook includes example parameters and geographical coordinates that users should modify according to their own research questions and study areas. Instructions are provided within the notebook, both in the explanatory text and as comments within the code.
 
