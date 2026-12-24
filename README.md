@@ -4,7 +4,7 @@ The generation of M2PRM requires several steps:
 2. Generation of cost distance rasters from user-defined points using the knights move algorithm.
 3. Generation of corridors using the previously generated cost distance rasters.
 4. Normalisation of the corridors.
-5. Raster cells stats to join all normalised corridors.
+5. Optional combination of multiple normalised corridors into a single movement network using the minimum percentile rank per raster cell.
 
 While a Jupyter Notebook with the full algorithm is provided (the requirements file can be used to set up the environment), GEE JavaScript code with a GUI is also provided for those who prefer to use GEE web-based code editor. The GEE code allows the exploration and visualisation of factors and their cost values.
 Just copy the GEE code, paste it into the code editor and press run.
@@ -57,6 +57,86 @@ cost surface generation script.
 GRASS GIS needs to be installed locally and its grass.bin directory provided within the notebook code. <br>
 The code has been tested with GRASS GIS 8.3 and 8.4 <br>
 Follow the instructions provided within the Jupyter notebook.
+
+## Adapting the notebook to your own case study
+
+The notebook includes example parameters and geographical coordinates that users should modify according to their own research questions and study areas. Instructions are provided within the notebook, both in the explanatory text and as comments within the code.
+
+The following guidelines summarise the main elements that users should consider when adapting the notebook to their own case study.
+
+### 1. Defining the study area
+
+In Cell 4 of the cost surface generation section, modify the coordinates defining the study area (`geometry`) and, if necessary, the initial location and zoom level of the map.
+
+- Coordinates defining the study area should be provided in decimal degrees, in **longitude, latitude** order.
+- The study area should be sufficiently large to accommodate alternative routes between the selected locations. Restricting the study area excessively may artificially constrain the resulting corridors.
+- Ensure that the loose sand map selected covers your study area and that the correct GEE asset IDs are provided for the external datasets.
+
+### 2. Selecting the cost surface parameters
+
+Select the period of interest, maximum cost, output resolution and whether to incorporate attraction to water sources using the graphical interface.
+
+- Floating-point values are recommended to preserve differences between cost values.
+- Select a spatial resolution appropriate to the geographical extent of your study area, the scale of the movement being investigated and the computational resources available. Higher spatial resolutions will considerably increase processing times, memory requirements and storage needs.
+- When comparing different periods or combinations of cost factors, maintain the same study area, spatial resolution and other relevant parameters, except those whose influence you intend to investigate.
+
+Select Google Drive as the export destination and download the resulting GeoTIFF file to your computer once the export has been completed.
+
+### 3. Defining the locations to be connected
+
+In Step 1 of the corridor generation section, provide the path to your downloaded cost surface (`COST_RASTER_PATH`), the number of locations (`N_OUTPUTS`) and their coordinates (`START_COORDS`).
+
+These locations should include the origins and destinations of the routes to be modelled. Intermediate stopping points can also be included as partial termini when there is sufficient evidence to assume that movement took place through these locations.
+
+Coordinates must be expressed in the coordinate reference system (CRS) of the original cost surface, in **X, Y** order (longitude, latitude for WGS 84 geographic coordinates).
+
+Ensure that all selected locations fall within the study area and correspond to traversable raster cells.
+
+The memory allocated to each cost-distance calculation (`RCOST_MEMORY_MB`) should also be adjusted according to the RAM available on your computer. Bear in mind that several calculations may run simultaneously.
+
+### 4. Selecting an appropriate projection
+
+In Step 2, provide the path to your local GRASS GIS executable.
+
+In Step 2b, select a projected coordinate reference system (`TARGET_CRS`) appropriate to your study area. The default projection has been specifically designed for the geographical extent of the Eurasian example provided in the notebook.
+
+For relatively small study areas, the corresponding UTM zone will generally be suitable. Larger study areas extending across several UTM zones may require a regional or custom projection that minimises distance distortions across the area of interest.
+
+The selected CRS must use metres as its unit of measurement.
+
+The notebook will automatically reproject the cost surface and transform the coordinates provided in Step 1. **Step 2b must be executed even when the original cost surface is already projected.**
+
+### 5. Selecting the corridors to be generated
+
+After generating the cost-distance rasters in Step 3, specify in Step 4 which locations should be connected (`PAIRS`). Locations are numbered consecutively, starting with 1, following the order in which their coordinates were provided in Step 1.
+
+For example, if three locations (A, B and C) have been defined in that order:
+
+| Intended model | PAIRS |
+|---|---|
+| A single corridor between A and C | `[(1,3)]` |
+| A route between A and C passing through B | `[(1,2), (2,3)]` |
+| Corridors connecting all three locations to one another | `[(1,2), (1,3), (2,3)]` |
+
+The selection of corridor pairs should reflect the research question and the available archaeological or historical evidence. Connecting every location to every other location may not always be appropriate.
+
+### 6. Normalising and combining corridors
+
+Steps 5 to 7 generate the selected corridors and convert their cost values into percentile ranks ranging from 0 to 100. Lower percentile ranks indicate areas of relatively lower accumulated movement cost between the selected locations.
+
+When comparing percentile ranks across different models, ensure that the spatial extent, raster grid and areas excluded from the analysis (NoData) remain consistent, as these influence the distribution of cost values and, consequently, their percentile ranks.
+
+**Step 8 is optional** and should only be executed when multiple corridors have been generated and their combination into a single movement network is relevant to the research question.
+
+This step assigns each raster cell the lowest percentile rank recorded across all the selected corridors. It also generates supplementary rasters identifying which corridor contributed the minimum value and the proportion of corridors in which each cell falls within the lowest 1%, 5% and 10% of cost values.
+
+If you are modelling a single corridor or wish to analyse or compare individual corridors independently, you can finish the analysis after Step 7.
+
+### 7. Interpreting the results
+
+The resulting corridors represent areas of relatively favourable movement according to the factors and parameters incorporated into the model. Percentile ranks should not be interpreted as absolute probabilities of past movement.
+
+Whenever possible, model results should be assessed against independent archaeological, historical or geographical evidence. Locations used as origins, destinations or intermediate termini should be excluded from independent validation, as their inclusion in the model already conditions the resulting corridors.
 
 ## Troubleshooting (Linux)
 If GRASS GIS reports a proj.db database version incompatibility when running from a Conda environment, close Jupyter and execute the following commands in the terminal: <br>
