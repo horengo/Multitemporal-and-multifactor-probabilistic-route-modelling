@@ -6,8 +6,8 @@ The generation of M2PRM requires several steps:
 4. Normalisation of the corridors.
 5. Optional combination of multiple normalised corridors into a single movement network using the minimum percentile rank per raster cell.
 
-While a Jupyter Notebook with the full algorithm is provided (the requirements file can be used to set up the environment), GEE JavaScript code with a GUI is also provided for those who prefer to use GEE web-based code editor. The GEE code allows the exploration and visualisation of factors and their cost values.
-Just copy the GEE code, paste it into the code editor and press run.
+While a Jupyter Notebook with the full algorithm is provided (the requirements file can be used to set up the environment), GEE JavaScript code with a GUI is also provided for those who prefer to use GEE web-based code editor. **Importantly**, the GEE code allows the exploration and visualisation of factors and their cost values before committing to the generation of the cost sruface.
+Just copy the GEE code, paste it into the code editor (https://code.earthengine.google.com/) and press run.
 
 ## Setting up the environment
 
